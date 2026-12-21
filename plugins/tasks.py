@@ -133,7 +133,7 @@ class Tasks(plugins.DrovePlugin):
         data["Executable"] = "{url} ({type})".format_map(raw.get("executable", {}))
         data["Volumes"] = ", ".join(["{pathOnHost} (Mounted as {pathInContainer} in {mode} mode)".format_map(v) for v in raw.get("volumes", [])])
         data["Logging Mode"] = raw.get("logging", dict()).get("type", "")
-        data["Metadata"] = ", ".join(["%s: %s" % (key,value) for (key, value) in raw.get("metadata", dict())])
+        data["Metadata"] = ", ".join(["%s: %s" % (key,value) for (key, value) in raw.get("metadata", dict()).items()])
         result = raw.get("taskResult", dict())
         if len(result) > 0:
             data["Result"] = "{status} (Task exit code: {exitCode})".format_map(result)
