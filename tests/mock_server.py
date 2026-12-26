@@ -170,7 +170,7 @@ _APP_INSTANCE_SEED = {
         {"type": "CPU", "cores": {"0": [0]}},
         {"type": "MEMORY", "memoryInMB": {"0": 128}},
     ],
-    "metadata": {},
+    "metadata": {"team": "payments", "build": "1234"},
     "created": 1700000000000,
     "updated": 1700000001000,
 }
@@ -360,7 +360,7 @@ class DroveState:
                         {"type": "CPU", "cores": {"0": [i % 10]}},
                         {"type": "MEMORY", "memoryInMB": {"0": 128}},
                     ],
-                    "metadata": {},
+                    "metadata": {"team": "payments", "build": "1234"},
                     "created": now,
                     "updated": now,
                 })
@@ -445,7 +445,7 @@ class DroveState:
                     {"type": "CPU", "cores": {"0": [0]}},
                     {"type": "MEMORY", "memoryInMB": {"0": 128}},
                 ],
-                "metadata": {},
+                "metadata": {"team": "payments", "build": "1234"},
                 "created": now,
                 "updated": now,
             })
@@ -517,7 +517,7 @@ class DroveState:
             },
             "volumes": [],
             "logging": {"type": "LOCAL"},
-            "metadata": {},
+            "metadata": {"team": "payments", "build": "1234"},
             "taskResult": {},
             "errorMessage": "",
             "created": now,

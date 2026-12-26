@@ -114,7 +114,7 @@ class LocalServices(plugins.DrovePlugin):
         droveutils.populate_resources(raw, data)
         ports = raw.get("localInfo", dict()).get("ports", dict())
         data["Ports"] = ", ".join(["%s: %s" % (key, "{containerPort}->{hostPort} ({portType})".format_map(value)) for (key, value) in ports.items()])
-        data["Metadata"] = ", ".join(["%s: %s" % (key,value) for (key, value) in raw.get("metadata", dict()).items()])
+        data["Metadata"] = ", ".join(["%s: %s" % (key,value) for (key, value) in (raw.get("metadata") or {}).items()])
         data["Error Message"] = raw.get("errorMessage", "").strip('\n')
         data["Created"] = droveutils.to_date(raw.get("created"))
         data["Last Updated"] = droveutils.to_date(raw.get("updated"))
