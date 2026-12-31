@@ -80,14 +80,16 @@ def download_log(drove_client: droveclient.DroveClient, prefix: str, domain: str
 def print_drove_error(e: droveclient.DroveException, print_raw: bool):
     printed = False
     if e.api_response != None:
-        if "data" in e.api_response:
-            if "message" in e.api_response:
-                print("Error: [{code} - {status}] {message}.".format(message=e.api_response["message"], code=e.status_code, status=e.api_response["status"]))
-                printed = True
-            if "validationErrors" in e.api_response["data"]:
-                print("Validation errors:")
-                [print("  - " + err) for err in e.api_response["data"]["validationErrors"]]
-                printed = True
+        body = e.api_response if isinstance(e.api_response, dict) else {}
+        # Drove leaves out "data" when a failure has no details to report
+        data = body.get("data")
+        if "message" in body and "status" in body:
+            print("Error: [{code} - {status}] {message}.".format(message=body["message"], code=e.status_code, status=body["status"]))
+            printed = True
+        if isinstance(data, dict) and "validationErrors" in data:
+            print("Validation errors:")
+            [print("  - " + err) for err in data["validationErrors"]]
+            printed = True
         if print_raw:
             print("Raw Response: ")
             print_json(e.api_response)
